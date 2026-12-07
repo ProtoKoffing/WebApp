@@ -5,8 +5,3 @@ CREATE TABLE items (
   id    SERIAL PRIMARY KEY,
   title TEXT NOT NULL
 );
-
-CREATE TABLE completions (
-  id         SERIAL PRIMARY KEY,
-  percentage INTEGER NOT NULL
-);
