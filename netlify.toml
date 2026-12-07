@@ -1,5 +1,5 @@
-# Plain static HTML/CSS/JS site: no framework, no package manager, no build step.
-# The files are published exactly as they are in the repository.
+# Deploy only the final project. Netlify builds from this folder and then uses
+# its own netlify.toml (publish = "src", functions in netlify/functions), so the
+# base directory is the only setting needed here.
 [build]
-  command = ""
-  publish = "."
+  base = "WebAppFinal26-main"
