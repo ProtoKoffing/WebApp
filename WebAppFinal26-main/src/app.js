@@ -131,6 +131,32 @@ async function deleteCompletion(id) {
   loadCompletions();
 }
 
+async function editCompletion(id) {
+  const input = prompt("Enter the new completion %:");
+
+  if (input === null || input === "") {
+    return;
+  }
+
+  const percentage = Number(input);
+  if (!Number.isInteger(percentage) || percentage < 1 || percentage > 100) {
+    alert("Please enter a whole number from 1 to 100.");
+    return;
+  }
+
+  const res = await fetch("/api/update-completion", {
+    method: "POST",
+    body: JSON.stringify({ id: id, percentage: percentage }),
+  });
+
+  if (!res.ok) {
+    console.error("update-completion failed:", res.status, await res.text());
+    return;
+  }
+
+  loadCompletions();
+}
+
 // Show everything as soon as the page opens
 loadItems();
 loadCompletions();
