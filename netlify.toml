@@ -1,0 +1,5 @@
+# Plain static HTML/CSS/JS site: no framework, no package manager, no build step.
+# The files are published exactly as they are in the repository.
+[build]
+  command = ""
+  publish = "."
