@@ -1,9 +1,17 @@
+h1 {
+  font-family: Fantasy, Copperplate;
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f4f4f5;
+  font-family: Fantasy, Copperplate;
+  background-color: #434358;
+  color: #201e31;
   max-width: 600px;
-  margin: 40px auto;
-  padding: 0 16px;
+  text-align: center;
+  margin: 0 auto;
+  padding: 20px;
 }
 
 .add-box {
@@ -11,29 +19,91 @@ body {
 }
 
 input {
+  font-family: Fantasy, Papyrus;
   padding: 8px;
-  font-size: 16px;
-  width: 70%;
+  font-size: 20px;
+  width: 80%;
+  background-color: #434358;
+  border-radius: 8px;
 }
 
 button {
+  font-family: Fantasy, Papyrus;
   padding: 8px 12px;
   font-size: 16px;
   cursor: pointer;
+  background-color: #58586d;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: #7a7a96;
 }
 
 ul {
+  font-family: Fantasy, Papyrus;
+  font-size: 20px;
   list-style: none;
   padding: 0;
 }
 
 li {
-  background-color: white;
+  font-family: Fantasy, Papyrus;
+  background-color: rgb(106, 102, 124);
   padding: 12px;
   margin-bottom: 8px;
   border-radius: 6px;
+  transition: background-color 0.2s ease;
 }
 
 li span {
   margin-right: 12px;
+}
+
+li:hover {
+  background-color: rgb(130, 125, 152);
+}
+
+input:focus {
+  background-color: #4f4f66;
+  outline: none;
+}
+
+body {
+  max-width: 1000px;
+}
+
+.box input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 8px;
+}
+
+.columns {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.box {
+  flex: 1;
+  border: 1px solid #2a2830;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.box ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+/* stack the boxes on narrow screens like phones */
+@media (max-width: 600px) {
+  .columns {
+    flex-direction: column;
+  }
+  .box {
+    width: 100%;
+  }
 }

@@ -31,7 +31,7 @@ async function loadCompletions() {
   const response = await fetch("/api/get-completions");
   const completions = await response.json();
 
-  const list = document.getElementById("item-list");
+  const list = document.getElementById("completion-list");
   list.innerHTML = "";
 
   for (const completion of completions) {
@@ -45,8 +45,6 @@ async function loadCompletions() {
   }
 }
 
-
-// CREATE: add a new item using the text in the input box
 async function addItem() {
   const input = document.getElementById("title-input");
   const title = input.value;
@@ -55,7 +53,6 @@ async function addItem() {
     alert("Please type something first!");
     return;
   }
-
   await fetch("/api/add-item", {
     method: "POST",
     body: JSON.stringify({ title: title }),
@@ -64,29 +61,30 @@ async function addItem() {
   input.value = "";
   loadItems();
 }
-
 
 async function addCompletion() {
   const input = document.getElementById("completion-input");
-  const completion = input.value;
+  const completion = Number(input.value);
 
-  if (completion === "") {
-    alert("Please type a completion percentage first!");
+  if (input.value === "" || !Number.isInteger(completion) || completion < 1 || completion > 100) {
+    alert("Please enter a whole number from 1 to 100.");
     return;
   }
 
-  await fetch("/api/add-item", {
+  const res = await fetch("/api/add-completion", {
     method: "POST",
-    body: JSON.stringify({ title: title }),
+    body: JSON.stringify({ percentage: completion }),
   });
 
-  input.value = "";
-  loadItems();
+  if (!res.ok) {
+    console.error("add-completion failed:", res.status, await res.text());
+    return;
+  }
 
+  input.value = "";
+  loadCompletions();
 }
 
-
-// UPDATE: ask for a new title, then save it
 async function editItem(id) {
   const newTitle = prompt("Enter the new title:");
 
@@ -102,8 +100,6 @@ async function editItem(id) {
   loadItems();
 }
 
-
-// DELETE: remove an item
 async function deleteItem(id) {
   if (!confirm("Are you sure you want to delete this?")) {
     return;
@@ -117,6 +113,24 @@ async function deleteItem(id) {
   loadItems();
 }
 
+async function deleteCompletion(id) {
+  if (!confirm("Are you sure you want to delete this?")) {
+    return;
+  }
 
-// Show the items as soon as the page opens
+  const res = await fetch("/api/delete-completion", {
+    method: "POST",
+    body: JSON.stringify({ id: id }),
+  });
+
+  if (!res.ok) {
+    console.error("delete-completion failed:", res.status, await res.text());
+    return;
+  }
+
+  loadCompletions();
+}
+
+// Show everything as soon as the page opens
 loadItems();
+loadCompletions();

@@ -3,23 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Items</title>
+  <title>Achievement Tracker</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>Achievement List</h1>
+<h1>Achievement Tracker</h1>
+<p>Track your progress and achievements!</p>
+<p>There is currently no way to calculate your overall completion percentage.</p>
+<p> But you can track it all manually!</p>
+<div class="columns">
+  <section class="box">
+    <h2>Achievements</h2>
+    <div class="add-box">
+      <input type="text" id="title-input" placeholder="Type a new achievement...">
+      <button onclick="addItem()">Add</button>
+    </div>
+    <ul id="item-list"></ul>
+  </section>
 
-  <div class="add-box">
-    <input type="text" id="title-input" placeholder="Type a new achievement...">
-    <button onclick="addItem()">Add</button>
-  </div>
+  <section class="box">
+    <h2>Completion</h2>
+    <div class="add-box">
+      <input type="number" id="completion-input" placeholder="Current completion %" min="1" max="100">
+      <button onclick="addCompletion()">Add</button>
+    </div>
+    <ul id="completion-list"></ul>
+  </section>
+</div>
 
-  <div class=" add-box">
-    <input type="number" id="completion-input" placeholder="Type your current completion percentage..." min="0" max="100">
-    <button onclick="addCompletion()">Add</button>
-  </div>
-  <ul id="item-list"></ul>
-
+<script src="app.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
