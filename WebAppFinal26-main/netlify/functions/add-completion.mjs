@@ -8,7 +8,7 @@ export default async (req) => {
     return Response.json({ ok: true });
   } catch (err) {
     console.error("add-completion error:", err);
-    return Response.json({ error: String(err) }, { status: 500 });
+    return Response.json({ error: String(err), cause: String(err.cause) }, { status: 500 });
   }
 };
 
